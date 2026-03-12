@@ -1,0 +1,27 @@
+services:
+  service-b:
+    build:
+      context: .
+      dockerfile: service-b/Dockerfile
+    container_name: service-b
+    environment:
+      - NODE_ENV=production
+      - HTTP_PORT=3002
+      - GRPC_PORT=50051
+    ports:
+      - "3002:3002"
+      - "50051:50051"
+
+  service-a:
+    build:
+      context: .
+      dockerfile: service-a/Dockerfile
+    container_name: service-a
+    depends_on:
+      - service-b
+    environment:
+      - NODE_ENV=production
+      - HTTP_PORT=3001
+      - GRPC_TARGET=service-b:50051
+    ports:
+      - "3001:3001"
